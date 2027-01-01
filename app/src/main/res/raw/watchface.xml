@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Smartphone Face: Watch Face Format v2, 480x480 canvas (scaled to the device).
+  Layout follows DESIGN.md / design/face.svg. Bottom 20% (y > 385) stays empty for the Now Bar.
+  Text boxes are vertically centred on the glyphs: centre y = baseline - 0.342 * font size (Roboto).
+-->
+<WatchFace width="480" height="480">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="12:30:00" />
+
+    <Scene backgroundColor="#FF000000">
+
+        <!-- Battery, steps, weather: hidden in always-on mode. -->
+        <Group name="details" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+
+            <!-- Battery arc track. Arc centre (240, 262.6), radius 233.7, ends at (90,83) and (390,83). -->
+            <PartDraw name="battery_track" x="0" y="0" width="480" height="480">
+                <Arc centerX="240" centerY="262.6" width="467.4" height="467.4"
+                    startAngle="-39.94" endAngle="39.94">
+                    <Stroke color="#FF2C2C2C" thickness="22" cap="ROUND" />
+                </Arc>
+            </PartDraw>
+
+            <!-- Battery arc fill, left to right by battery %, colour by level. -->
+            <Condition>
+                <Expressions>
+                    <Expression name="battery_red"><![CDATA[[BATTERY_PERCENT] <= 10]]></Expression>
+                    <Expression name="battery_orange"><![CDATA[[BATTERY_PERCENT] <= 30]]></Expression>
+                </Expressions>
+                <Compare expression="battery_red">
+                    <PartDraw name="battery_fill_red" x="0" y="0" width="480" height="480">
+                        <Arc centerX="240" centerY="262.6" width="467.4" height="467.4"
+                            startAngle="-39.94" endAngle="39.94">
+                            <Transform target="endAngle" value="-39.94 + 79.88 * [BATTERY_PERCENT] / 100" />
+                            <Stroke color="#FFE53935" thickness="22" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+                </Compare>
+                <Compare expression="battery_orange">
+                    <PartDraw name="battery_fill_orange" x="0" y="0" width="480" height="480">
+                        <Arc centerX="240" centerY="262.6" width="467.4" height="467.4"
+                            startAngle="-39.94" endAngle="39.94">
+                            <Transform target="endAngle" value="-39.94 + 79.88 * [BATTERY_PERCENT] / 100" />
+                            <Stroke color="#FFFF5F1F" thickness="22" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+                </Compare>
+                <Default>
+                    <PartDraw name="battery_fill_amber" x="0" y="0" width="480" height="480">
+                        <Arc centerX="240" centerY="262.6" width="467.4" height="467.4"
+                            startAngle="-39.94" endAngle="39.94">
+                            <Transform target="endAngle" value="-39.94 + 79.88 * [BATTERY_PERCENT] / 100" />
+                            <Stroke color="#FFFFB000" thickness="22" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+                </Default>
+            </Condition>
+
+            <!-- Battery % (baseline 73, size 27). -->
+            <PartText name="battery_percent" x="190" y="44" width="100" height="40">
+                <Text align="CENTER">
+                    <Font family="roboto_medium" size="27" color="#FFFFFFFF">
+                        <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- Divider. -->
+            <PartDraw name="divider" x="0" y="0" width="480" height="480">
+                <Line startX="66" startY="289" endX="414" endY="289">
+                    <Stroke color="#FF854F0B" thickness="3" />
+                </Line>
+            </PartDraw>
+
+            <!-- Steps, temperature and weather icon (baseline 363, size 57). -->
+            <Condition>
+                <Expressions>
+                    <Expression name="weather_available">[WEATHER.IS_AVAILABLE]</Expression>
+                </Expressions>
+                <Compare expression="weather_available">
+                    <PartText name="steps" x="53" y="308" width="200" height="70">
+                        <Text align="CENTER">
+                            <Font family="roboto_regular" size="57" color="#FFD1D1D1">
+                                <Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+
+                    <!-- Right-aligned at the design's right edge (x 336) so longer values grow away from the icon. -->
+                    <PartText name="temperature" x="206" y="308" width="130" height="70">
+                        <Text align="END">
+                            <Font family="roboto_regular" size="57" color="#FFFFB000">
+                                <Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+
+                    <Condition>
+                        <Expressions>
+                            <Expression name="sunny"><![CDATA[([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="clear_night"><![CDATA[[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8]]></Expression>
+                            <Expression name="partly_cloudy_day"><![CDATA[[WEATHER.CONDITION] == 14 && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="cloudy"><![CDATA[[WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15]]></Expression>
+                            <Expression name="fog"><![CDATA[[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13]]></Expression>
+                            <Expression name="rain"><![CDATA[[WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12]]></Expression>
+                            <Expression name="snow"><![CDATA[[WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11]]></Expression>
+                            <Expression name="thunderstorm"><![CDATA[[WEATHER.CONDITION] == 9]]></Expression>
+                        </Expressions>
+                        <Compare expression="sunny">
+                            <PartImage name="icon_sunny" x="328" y="305" width="76" height="76"><Image resource="icon_sunny" /></PartImage>
+                        </Compare>
+                        <Compare expression="clear_night">
+                            <PartImage name="icon_clear_night" x="328" y="305" width="76" height="76"><Image resource="icon_clear_night" /></PartImage>
+                        </Compare>
+                        <Compare expression="partly_cloudy_day">
+                            <PartImage name="icon_partly_cloudy" x="328" y="305" width="76" height="76"><Image resource="icon_partly_cloudy" /></PartImage>
+                        </Compare>
+                        <Compare expression="cloudy">
+                            <PartImage name="icon_cloudy" x="328" y="305" width="76" height="76"><Image resource="icon_cloudy" /></PartImage>
+                        </Compare>
+                        <Compare expression="fog">
+                            <PartImage name="icon_fog" x="328" y="305" width="76" height="76"><Image resource="icon_fog" /></PartImage>
+                        </Compare>
+                        <Compare expression="rain">
+                            <PartImage name="icon_rain" x="328" y="305" width="76" height="76"><Image resource="icon_rain" /></PartImage>
+                        </Compare>
+                        <Compare expression="snow">
+                            <PartImage name="icon_snow" x="328" y="305" width="76" height="76"><Image resource="icon_snow" /></PartImage>
+                        </Compare>
+                        <Compare expression="thunderstorm">
+                            <PartImage name="icon_thunderstorm" x="328" y="305" width="76" height="76"><Image resource="icon_thunderstorm" /></PartImage>
+                        </Compare>
+                    </Condition>
+                </Compare>
+                <Default>
+                    <!-- No weather: hide temperature and icon, centre the steps. -->
+                    <PartText name="steps_centred" x="140" y="308" width="200" height="70">
+                        <Text align="CENTER">
+                            <Font family="roboto_regular" size="57" color="#FFD1D1D1">
+                                <Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </Default>
+            </Condition>
+        </Group>
+
+        <!-- Date and time: shown in both modes, dimmed in always-on. -->
+        <Group name="clock" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="160" />
+
+            <!-- Date "FRI · 1 JAN" (baseline 129, size 35, letter spacing 6 px = 0.17 em). -->
+            <PartText name="date" x="20" y="92" width="440" height="50">
+                <Text align="CENTER">
+                    <Font family="roboto_medium" size="35" color="#FFD1D1D1" letterSpacing="0.17">
+                        <Upper>
+                            <Template>%s · %d %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+                        </Upper>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- Time, 12-hour (centre x 221, baseline 253, size 133). -->
+            <PartText name="time" x="21" y="122" width="400" height="170">
+                <Text align="CENTER">
+                    <Font family="roboto_medium" size="133" color="#FFFFFFFF">
+                        <Template>%d:%s<Parameter expression="[HOUR_1_12]" /><Parameter expression="[MINUTE_Z]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- AM/PM (centre x 426, baseline 251, size 25). -->
+            <PartText name="ampm" x="396" y="224" width="60" height="36">
+                <Text align="CENTER">
+                    <Font family="roboto_regular" size="25" color="#FFB3B3B3">
+                        <!-- AMPM_STRING is locale text ("pm" on this watch): force upper case. -->
+                        <Upper>
+                            <Template>%s<Parameter expression="[AMPM_STRING]" /></Template>
+                        </Upper>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+    </Scene>
+</WatchFace>
