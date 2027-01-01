@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="188 13 304 304" font-family="Roboto, Arial, sans-serif">
+<circle cx="340" cy="165" r="152" fill="#000000"/>
+<path d="M245 65.8A148 148 0 0 1 435 65.8" fill="none" stroke="#2C2C2C" stroke-width="14" stroke-linecap="round"/>
+<path d="M245 65.8A148 148 0 0 1 435 65.8" fill="none" stroke="#FFB000" stroke-width="14" stroke-linecap="round" stroke-dasharray="156.9 500"/>
+<g text-anchor="middle">
+<text x="340" y="59" fill="#FFFFFF" font-size="17" font-weight="500">76%</text>
+<text x="340" y="95" fill="#D1D1D1" font-size="22" font-weight="500" letter-spacing="4">FRI · 1 JAN</text>
+<text x="328" y="173" fill="#FFFFFF" font-size="84" font-weight="500">12:30</text>
+<text x="458" y="172" fill="#B3B3B3" font-size="16">PM</text>
+<path d="M230 196H450" stroke="#854F0B" stroke-width="2"/>
+<text x="285" y="243" fill="#D1D1D1" font-size="36">4,218</text>
+<text x="383" y="243" fill="#FFB000" font-size="36">7°</text>
+</g>
+<g transform="translate(406 216)" fill="none" stroke="#B3B3B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8-3v2M-3 8h2M0 0l1 1M16 0l-1 1"/><path d="M11 28a7 7 0 0 1 1-14a10 10 0 0 1 19 2a6 6 0 0 1-1 12z" fill="#000000"/></g>
+</svg>
